@@ -74,7 +74,7 @@
           <div class="hero-copy">
             <div class="hero-badge">
               <span class="hero-badge-dot" aria-hidden="true"></span>
-              <span>v0.1.15 · macOS &amp; Windows · Local-First · Rust + Tauri v2</span>
+              <span>v0.1.16 · macOS &amp; Windows · Local-First · Rust + Tauri v2</span>
             </div>
             <h1>
               本地个人记忆中枢与<br />
@@ -86,8 +86,14 @@
               并通过零 MCP 的 <code class="inline-code">mirro</code> CLI 开放给本机所有 Agent 复用。
             </p>
             <div class="hero-cta">
-              <a class="btn-primary" href="#quickstart">快速开始</a>
+              <a
+                class="btn-primary"
+                href="https://github.com/huixionghexiyi/mirro-site/releases/download/v0.1.16/Mirro_0.1.16_aarch64.dmg"
+              >
+                ⬇ 下载 macOS 版 (v0.1.16)
+              </a>
               <a class="btn-secondary" href="#studio-demo">在线交互体验 ↓</a>
+              <a class="btn-secondary" href="#quickstart">源码与 CLI</a>
             </div>
             <div class="hero-meta">
               原始事件 SQLite WAL + FTS5 trigram 中文检索 · 知识卡片扁平 Markdown + Git 审计 · 可选 Google Drive E2EE
@@ -740,6 +746,35 @@
             <p>支持 macOS 与 Windows。无需部署数据库或服务端，所有记忆都保存在你自己的电脑上。</p>
           </div>
 
+          <div class="dl-card">
+            <div class="dl-card-info">
+              <div class="dl-card-head">
+                <strong>macOS 安装包（Apple Silicon / aarch64）</strong>
+                <span class="pill pill-accent">v0.1.16 · .dmg</span>
+              </div>
+              <p>
+                内置 <code class="inline-code">mirro</code> CLI Sidecar 与 DSH 插件宿主；首次打开若提示无法验证开发者，执行
+                <code class="inline-code">xattr -cr "/Applications/Mirro.app"</code>。
+              </p>
+            </div>
+            <div class="dl-card-actions">
+              <a
+                class="btn-primary"
+                href="https://github.com/huixionghexiyi/mirro-site/releases/download/v0.1.16/Mirro_0.1.16_aarch64.dmg"
+              >
+                ⬇ 下载 Mirro_0.1.16_aarch64.dmg
+              </a>
+              <a
+                class="btn-secondary"
+                href="https://github.com/huixionghexiyi/mirro-site/releases"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                全部 Releases ↗
+              </a>
+            </div>
+          </div>
+
           <div class="qs-box">
             <div class="cli-bar">
               <div class="cli-tabs" role="tablist" aria-label="快速开始方式">
@@ -764,7 +799,7 @@
       <div class="container footer-inner">
         <div class="brand">
           <img src="assets/logo.png" alt="Mirro Logo" width="22" height="22" />
-          <span>Mirro · v0.1.15</span>
+          <span>Mirro · v0.1.16</span>
         </div>
         <div class="footer-links">
           <a href="#loop">核心闭环</a>
