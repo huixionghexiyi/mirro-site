@@ -1,6 +1,6 @@
-# mirro-site
+# Mirro-个人外置记忆中枢
 
-Mirro（本地个人记忆中枢与决策减负台）在线介绍页。
+Mirro 在线介绍与客户端下载页。
 
-- 在线访问：<https://huixionghexiyi.github.io/mirro-site/>
-- 部署方式：通过 `.github/workflows/pages.yml` 自动部署 `site/` 目录至 GitHub Pages。
+- **在线介绍页**：https://huixionghexiyi.github.io/mirro-site/
+- **最新版本下载（macOS Apple Silicon）**：https://github.com/huixionghexiyi/mirro-site/releases/latest

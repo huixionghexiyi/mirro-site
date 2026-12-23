@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mirro — 本地个人记忆中枢与决策减负台</title>
+    <title>Mirro-个人外置记忆中枢</title>
     <meta
       name="description"
-      content="Mirro 是一款面向研发与知识工作者的本地优先个人记忆中枢与决策减负台：汇聚钉钉、微信 4.x 与本机 AI 编码会话，后台静默降噪提取待办与知识，并通过零 MCP 的 mirro CLI 开放给本机所有 Agent。"
+      content="Mirro-个人外置记忆中枢：汇聚钉钉、微信 4.x 与本机 AI 编码会话，后台静默降噪提取待办与知识，并通过零 MCP 的 mirro CLI 开放给本机所有 Agent。"
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Mirro — 本地个人记忆中枢与决策减负台" />
+    <meta property="og:title" content="Mirro-个人外置记忆中枢" />
     <meta
       property="og:description"
       content="多源汇聚 · 后台静默降噪 · Git 可审计知识卡片 · 开放给本机所有 Agent（macOS & Windows）"
@@ -41,7 +41,7 @@
           <a href="#features">核心能力</a>
           <a href="#agents">Agent 生态</a>
           <a href="#architecture">插件架构</a>
-          <a href="#quickstart">快速开始</a>
+          <a href="#quickstart">下载安装</a>
         </nav>
         <div class="nav-actions">
           <button
@@ -77,8 +77,7 @@
               <span>v0.1.16 · macOS &amp; Windows · Local-First · Rust + Tauri v2</span>
             </div>
             <h1>
-              本地个人记忆中枢与<br />
-              <span class="hero-grad">决策减负台</span>
+              Mirro-<span class="hero-grad">个人外置记忆中枢</span>
             </h1>
             <p class="hero-subtitle">
               把分散在钉钉、微信 4.x 与本机 AI 编码会话里的关键信息统一沉淀到本地单库。
@@ -93,7 +92,7 @@
                 ⬇ 下载 macOS 版 (v0.1.16)
               </a>
               <a class="btn-secondary" href="#studio-demo">在线交互体验 ↓</a>
-              <a class="btn-secondary" href="#quickstart">源码与 CLI</a>
+              <a class="btn-secondary" href="#quickstart">安装与 CLI 说明</a>
             </div>
             <div class="hero-meta">
               原始事件 SQLite WAL + FTS5 trigram 中文检索 · 知识卡片扁平 Markdown + Git 审计 · 可选 Google Drive E2EE
@@ -737,13 +736,13 @@
         </div>
       </section>
 
-      <!-- Quickstart -->
+      <!-- Download & Install -->
       <section class="section section-alt" id="quickstart">
         <div class="container">
           <div class="section-head">
-            <span class="eyebrow">Quickstart</span>
-            <h2>几分钟内在本机构建与运行 Mirro</h2>
-            <p>支持 macOS 与 Windows。无需部署数据库或服务端，所有记忆都保存在你自己的电脑上。</p>
+            <span class="eyebrow">Download &amp; Install</span>
+            <h2>下载安装与首次使用</h2>
+            <p>原生支持 macOS（Apple Silicon），Windows 版本持续跟进。无需部署服务端，所有记忆都保存在你自己的电脑上。</p>
           </div>
 
           <div class="dl-card">
@@ -777,10 +776,9 @@
 
           <div class="qs-box">
             <div class="cli-bar">
-              <div class="cli-tabs" role="tablist" aria-label="快速开始方式">
-                <button class="cli-tab active" type="button" data-qs-tab="dev">源码运行</button>
-                <button class="cli-tab" type="button" data-qs-tab="pack">本地打包</button>
-                <button class="cli-tab" type="button" data-qs-tab="cli">CLI 初始化</button>
+              <div class="cli-tabs" role="tablist" aria-label="下载安装与 CLI 说明">
+                <button class="cli-tab active" type="button" data-qs-tab="install">macOS 安装与首次打开</button>
+                <button class="cli-tab" type="button" data-qs-tab="cli">mirro CLI 常用命令</button>
               </div>
               <button id="qs-copy-btn" class="copy-btn" type="button">复制脚本</button>
             </div>
@@ -789,7 +787,7 @@
             </div>
           </div>
           <p class="qs-prereq">
-            前置依赖：<strong>Rust (rustup)</strong>、<strong>Git</strong>、<strong>Node.js 20+</strong>（Windows 另需 MSVC Build Tools 与 WebView2）。
+            提示：Mirro 桌面端启动时会自动将内置 <code class="inline-code">mirro</code> CLI 同步安装至 <code class="inline-code">~/.local/bin/mirro</code>，无需额外配置环境。
           </p>
         </div>
       </section>
@@ -799,14 +797,14 @@
       <div class="container footer-inner">
         <div class="brand">
           <img src="assets/logo.png" alt="Mirro Logo" width="22" height="22" />
-          <span>Mirro · v0.1.16</span>
+          <span>Mirro-个人外置记忆中枢 · v0.1.16</span>
         </div>
         <div class="footer-links">
           <a href="#loop">核心闭环</a>
           <a href="#features">核心能力</a>
           <a href="#agents">Agent 生态</a>
           <a href="#architecture">插件架构</a>
-          <a href="#quickstart">快速开始</a>
+          <a href="#quickstart">下载安装</a>
           <a href="https://github.com/huixionghexiyi/mirro-site" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>

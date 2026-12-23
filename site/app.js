@@ -307,36 +307,28 @@
     });
   }
 
-  // 8. Quickstart tabs
+  // 8. Download & Install tabs
   var QS_DATA = {
-    dev:
-      "git clone https://github.com/huixionghexiyi/mirro.git # 私有仓库，需有访问权限\n" +
-      "cd mirro\n\n" +
-      "# 运行 Rust 核心测试（含 FTS5 trigram 中文检索）\n" +
-      "cargo test\n\n" +
-      "# 安装前端依赖并启动桌面端热更新开发模式\n" +
-      "(cd apps/studio && npm install && npm run tauri dev)",
-    pack:
-      "# 查看当前 4 处统一版本号\n" +
-      "node scripts/bump-version.mjs --show\n\n" +
-      "# 一键打包 macOS .dmg（含内置 mirro Sidecar）\n" +
-      "./scripts/pack.sh\n\n" +
-      "# Windows PowerShell 一键打包 .exe / .msi\n" +
-      ".\\scripts\\pack.ps1",
+    install:
+      "# 1. 下载并打开 Mirro_0.1.16_aarch64.dmg，将 Mirro.app 拖入「应用程序」\n\n" +
+      "# 2. 首次打开如提示「无法验证开发者」或「已损坏」，在终端执行一次：\n" +
+      'xattr -cr "/Applications/Mirro.app"\n\n' +
+      "# 3. 启动 Mirro（自动将 mirro CLI 同步至 ~/.local/bin/mirro）\n" +
+      'open "/Applications/Mirro.app"',
     cli:
-      "# 初始化本地记忆库（默认 ~/mirro-memory）\n" +
+      "# 查看 CLI 版本与初始化本地记忆库（默认 ~/mirro-memory）\n" +
+      "mirro --version\n" +
       "mirro init\n\n" +
-      "# 查看数据源就绪状态并拉取消息\n" +
-      "mirro source list --json\n" +
-      "mirro source pull dingtalk\n" +
-      "mirro source pull wechat\n" +
-      "mirro source pull agent_session"
+      "# 查看生效中的知识卡片与中文全文检索\n" +
+      "mirro list --json\n" +
+      'mirro search "架构决策" --limit 20 --json\n' +
+      "mirro daily get 2026-12-23 --json"
   };
 
   var qsOut = document.getElementById("qs-cmd-out");
   var qsCopyBtn = document.getElementById("qs-copy-btn");
   var qsTabs = document.querySelectorAll("[data-qs-tab]");
-  var activeQsKey = "dev";
+  var activeQsKey = "install";
 
   function renderQs(key) {
     activeQsKey = key;
