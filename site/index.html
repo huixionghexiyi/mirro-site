@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mirro — 本地个人记忆中枢与决策减负台</title>
+    <meta
+      name="description"
+      content="Mirro 是一款面向研发与知识工作者的本地优先个人记忆中枢与决策减负台：汇聚钉钉、微信 4.x 与本机 AI 编码会话，后台静默降噪提取待办与知识，并通过零 MCP 的 mirro CLI 开放给本机所有 Agent。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mirro — 本地个人记忆中枢与决策减负台" />
+    <meta
+      property="og:description"
+      content="多源汇聚 · 后台静默降噪 · Git 可审计知识卡片 · 开放给本机所有 Agent（macOS & Windows）"
+    />
+    <meta property="og:url" content="https://huixionghexiyi.github.io/mirro-site/" />
+    <meta property="og:image" content="https://huixionghexiyi.github.io/mirro-site/assets/logo.png" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("mirro-site-theme");
+          if (t === "light" || t === "dark") {
+            document.documentElement.setAttribute("data-theme", t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-nav">
+      <div class="container nav-inner">
+        <a class="brand" href="#top" aria-label="Mirro 首页">
+          <img src="assets/logo.png" alt="Mirro Logo" width="26" height="26" />
+          <span>Mirro</span>
+        </a>
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#loop">核心闭环</a>
+          <a href="#features">核心能力</a>
+          <a href="#agents">Agent 生态</a>
+          <a href="#architecture">插件架构</a>
+          <a href="#quickstart">快速开始</a>
+        </nav>
+        <div class="nav-actions">
+          <button
+            id="theme-toggle"
+            class="icon-btn"
+            type="button"
+            aria-label="切换浅色或深色主题"
+            title="切换浅色 / 深色主题"
+          >
+            <span id="theme-icon" aria-hidden="true">🌙</span>
+            <span id="theme-label">深色</span>
+          </button>
+          <a
+            class="nav-gh"
+            href="https://github.com/huixionghexiyi/mirro-site"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>GitHub</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-copy">
+            <div class="hero-badge">
+              <span class="hero-badge-dot" aria-hidden="true"></span>
+              <span>v0.1.15 · macOS &amp; Windows · Local-First · Rust + Tauri v2</span>
+            </div>
+            <h1>
+              本地个人记忆中枢与<br />
+              <span class="hero-grad">决策减负台</span>
+            </h1>
+            <p class="hero-subtitle">
+              把分散在钉钉、微信 4.x 与本机 AI 编码会话里的关键信息统一沉淀到本地单库。
+              由隔离 AI 引擎后台静默降噪、只把需要拍板的高价值事项推给你，
+              并通过零 MCP 的 <code class="inline-code">mirro</code> CLI 开放给本机所有 Agent 复用。
+            </p>
+            <div class="hero-cta">
+              <a class="btn-primary" href="#quickstart">快速开始</a>
+              <a class="btn-secondary" href="#studio-demo">在线交互体验 ↓</a>
+            </div>
+            <div class="hero-meta">
+              原始事件 SQLite WAL + FTS5 trigram 中文检索 · 知识卡片扁平 Markdown + Git 审计 · 可选 Google Drive E2EE
+            </div>
+          </div>
+
+          <!-- Interactive Mirro Studio v4 Mockup -->
+          <div class="studio-shell-wrap" id="studio-demo">
+            <div class="studio-window" role="region" aria-label="Mirro Studio v4 交互预览">
+              <!-- Sidebar -->
+              <aside class="studio-sidebar">
+                <div class="studio-titlebar-left">
+                  <div class="traffic-lights" aria-hidden="true">
+                    <span class="tl-r"></span>
+                    <span class="tl-y"></span>
+                    <span class="tl-g"></span>
+                  </div>
+                  <div class="studio-brand">
+                    <img src="assets/logo.png" alt="" width="16" height="16" />
+                    <span>Mirro</span>
+                  </div>
+                </div>
+
+                <div class="studio-nav">
+                  <div class="studio-nav-group-primary">
+                    <div class="studio-group-label">工作台</div>
+                    <button class="studio-nav-item active" type="button" data-view-btn="inbox">
+                      <span class="studio-nav-item-main">📥 收件箱</span>
+                      <span class="studio-nav-count" id="inbox-badge">2</span>
+                    </button>
+                    <button class="studio-nav-item" type="button" data-view-btn="todos">
+                      <span class="studio-nav-item-main">✅ 行动清单</span>
+                      <span class="studio-nav-count">4</span>
+                    </button>
+                    <button class="studio-nav-item" type="button" data-view-btn="journal">
+                      <span class="studio-nav-item-main">📓 每日复盘</span>
+                      <span class="studio-nav-count">v3</span>
+                    </button>
+                    <button class="studio-nav-item" type="button" data-view-btn="knowledge">
+                      <span class="studio-nav-item-main">🗂 知识库</span>
+                      <span class="studio-nav-count">4</span>
+                    </button>
+                  </div>
+
+                  <div class="studio-group-secondary">
+                    <div class="studio-group-label">能力中心</div>
+                    <div class="studio-nav-item studio-nav-static">
+                      <span class="studio-nav-item-main">⚡ AI 任务</span>
+                      <span class="studio-nav-count">DSH</span>
+                    </div>
+                    <div class="studio-nav-item studio-nav-static">
+                      <span class="studio-nav-item-main">🔌 数据源</span>
+                      <span class="studio-nav-count">3</span>
+                    </div>
+                  </div>
+
+                  <div class="studio-group-secondary">
+                    <div class="studio-group-label">
+                      <span>采集来源</span>
+                      <span>+插件</span>
+                    </div>
+                    <div class="studio-nav-item studio-nav-static">
+                      <span class="studio-nav-item-main">
+                        <span class="source-dot" style="background:#007AFF"></span>钉钉
+                      </span>
+                    </div>
+                    <div class="studio-nav-item studio-nav-static">
+                      <span class="studio-nav-item-main">
+                        <span class="source-dot" style="background:#34C759"></span>微信 4.x
+                      </span>
+                    </div>
+                    <div class="studio-nav-item studio-nav-static">
+                      <span class="studio-nav-item-main">
+                        <span class="source-dot" style="background:#AF52DE"></span>Agent 会话
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="studio-foot">
+                  <div class="studio-foot-info">
+                    <div class="studio-foot-title">本地记忆库已就绪</div>
+                    <div class="studio-foot-sub">云同步：events + media</div>
+                  </div>
+                  <div class="studio-foot-btns" aria-hidden="true">
+                    <span>☁</span>
+                    <span>⌘</span>
+                    <span>⚙</span>
+                  </div>
+                </div>
+              </aside>
+
+              <!-- Main Canvas -->
+              <div class="studio-main">
+                <div class="studio-titlebar-right">
+                  <!-- Centered Dynamic Island -->
+                  <div class="island-anchor">
+                    <div class="island-row">
+                      <button
+                        id="island-toggle"
+                        class="island-pill"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="island-popover"
+                      >
+                        <span class="island-pulse" aria-hidden="true"></span>
+                        <span>✦ 提取待办与知识 · 静默过滤 18 条</span>
+                      </button>
+                      <span class="island-sat" title="并发活动">+1</span>
+                    </div>
+                    <div id="island-popover" class="island-popover" hidden>
+                      <div class="island-pop-head">
+                        <span class="island-pop-title">✦ DynamicIslandHost · 后台流式运行</span>
+                        <button id="island-close" class="island-close" type="button">收起</button>
+                      </div>
+                      <div class="island-tabs">
+                        <button class="island-tab active" type="button" data-island-tab="steps">
+                          执行步骤与结论
+                        </button>
+                        <button class="island-tab" type="button" data-island-tab="prompt">
+                          本次实际 Prompt
+                        </button>
+                      </div>
+                      <div id="island-pane-steps" class="island-body">
+                        <div class="island-step">
+                          <span class="island-step-ok">✓</span>
+                          <span>增量读取今天 42 条事件（钉钉 / 微信 / Claude Code）</span>
+                        </div>
+                        <div class="island-step">
+                          <span class="island-step-ok">✓</span>
+                          <span>L0 静默归档 18 条低价值寒暄与过程日志</span>
+                        </div>
+                        <div class="island-step">
+                          <span class="island-step-ok">✓</span>
+                          <span>产出 1 条知识整理 Diff、1 条待拍板决策卡</span>
+                        </div>
+                      </div>
+                      <div id="island-pane-prompt" class="island-body" hidden>
+                        <pre class="island-prompt-box">[Layer 1 · System] 你是 Mirro 本地记忆整理器（零 Bash 红线）
+[Layer 2 · Task]   extract-todos-and-knowledge.md (v2)
+[Layer 3 · Prefs]  {{preference_rules}} · 忽略机器人播报
+[Layer 4 · Window] 2026-12-23 · 增量事件 42 条 (FTS5)</pre>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="studio-run-btn" aria-hidden="true">✦ 运行任务 ▾</div>
+                </div>
+
+                <div class="studio-canvas">
+                  <!-- Inbox View -->
+                  <section class="studio-view" data-view-panel="inbox">
+                    <div class="view-head">
+                      <h3 class="view-title">收件箱 <span class="pill pill-muted">Triage</span></h3>
+                      <div class="seg" aria-hidden="true">
+                        <span class="on">待裁决 2</span>
+                        <span>静默审计 18</span>
+                        <span>已处理</span>
+                      </div>
+                    </div>
+                    <div class="inbox-split">
+                      <div class="inbox-list">
+                        <button class="inbox-item active" type="button" data-inbox-item="curation">
+                          <div class="inbox-item-top">
+                            <span class="pill pill-purple">知识整理</span>
+                            <span class="inbox-item-meta">14:20</span>
+                          </div>
+                          <div class="inbox-item-title">媒体外链指针约定修订</div>
+                          <div class="inbox-item-meta">来源：钉钉 · 服务端架构群</div>
+                        </button>
+                        <button class="inbox-item" type="button" data-inbox-item="decision">
+                          <div class="inbox-item-top">
+                            <span class="pill pill-warn">待你判断</span>
+                            <span class="inbox-item-meta">16:05</span>
+                          </div>
+                          <div class="inbox-item-title">微信取钥说明是否设为公开规则</div>
+                          <div class="inbox-item-meta">来源：Agent 会话 · claude · mirro</div>
+                        </button>
+                      </div>
+
+                      <!-- Detail: Curation -->
+                      <div class="inbox-detail" data-inbox-detail="curation">
+                        <div class="view-head" style="margin-bottom:0">
+                          <div>
+                            <span class="pill pill-purple">curation · 预选类型：规范</span>
+                            <h4 style="margin:6px 0 0;font-size:14.5px">媒体外链指针约定修订</h4>
+                          </div>
+                        </div>
+                        <div class="detail-evidence">
+                          <strong>证据摘录（服务端架构群）：</strong>
+                          「云同步仅同步事件流与 media 字节，卡片里统一只写 SHA-256 指针，避免 Git 仓库膨胀。」
+                        </div>
+                        <div class="diff-box">
+                          <div class="diff-head">
+                            <span>cards/media-pointer-spec.md</span>
+                            <span>Git Commit 预览</span>
+                          </div>
+                          <div class="diff-body">
+                            <div class="diff-ctx">  ## 媒体存储规则</div>
+                            <div class="diff-del">- 图片和视频可按需内嵌 base64 存入卡片。</div>
+                            <div class="diff-add">+ 图片与视频仅保留 SHA-256 指针，字节流单独按需去重存储。</div>
+                          </div>
+                        </div>
+                        <div class="detail-actions">
+                          <span class="inbox-item-meta">入库后自动 git commit</span>
+                          <div style="display:flex;gap:6px">
+                            <button class="mini-btn" type="button" data-demo-action="稍后处理（已支持 5s 撤销）" data-resolve-item="curation">稍后</button>
+                            <button class="mini-btn mini-btn-primary" type="button" data-demo-action="已模拟写入 cards/*.md 并执行 git commit" data-resolve-item="curation">批准入库</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Detail: Decision -->
+                      <div class="inbox-detail" data-inbox-detail="decision" hidden>
+                        <div>
+                          <span class="pill pill-warn">decision · 低摩擦拍板</span>
+                          <h4 style="margin:6px 0 0;font-size:14.5px">微信取钥说明是否设为公开规则</h4>
+                        </div>
+                        <div class="detail-evidence">
+                          <strong>冲突提示：</strong>
+                          本机存在独立 <code class="inline-code">mirro-wechat-helper</code> 进程说明，且密钥严格隔离于 <code class="inline-code">0600</code> 凭据空间，建议确认写入范围。
+                        </div>
+                        <div class="decision-options">
+                          <button class="opt-btn" type="button" data-demo-action="已选择：仅记录架构原则（记住偏好）" data-resolve-item="decision">
+                            A. 仅记录架构原则
+                            <span>只写 stdin 隔离规范，不记本机路径</span>
+                          </button>
+                          <button class="opt-btn" type="button" data-demo-action="已选择：合并进插件文档卡片" data-resolve-item="decision">
+                            B. 合并进插件文档卡片
+                            <span>关联 @mirro/source-wechat 说明</span>
+                          </button>
+                        </div>
+                        <div class="detail-actions">
+                          <label style="display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-sec)">
+                            <input type="checkbox" checked /> 同时记住为偏好规则
+                          </label>
+                          <button class="mini-btn" type="button" data-demo-action="已静默归档（可在静默审计中捞回）" data-resolve-item="decision">忽略</button>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- Todos Kanban View -->
+                  <section class="studio-view" data-view-panel="todos" hidden>
+                    <div class="view-head">
+                      <h3 class="view-title">行动清单 <span class="pill pill-ok">仅 personal</span></h3>
+                      <div class="seg" aria-hidden="true">
+                        <span class="on">全部</span>
+                        <span>今天</span>
+                        <span>本周</span>
+                        <span>长期</span>
+                      </div>
+                    </div>
+                    <div class="kanban-grid">
+                      <div class="kanban-col">
+                        <div class="kanban-col-head"><span>待处理</span><span>2</span></div>
+                        <div class="kanban-card">
+                          <div class="kanban-card-title">回复架构群关于插件市场离线开关的确认</div>
+                          <div class="kanban-card-foot">
+                            <span class="pill pill-warn">#今天</span>
+                            <span>钉钉</span>
+                          </div>
+                        </div>
+                        <div class="kanban-card">
+                          <div class="kanban-card-title">补全 Windows 打包脚本 Smoke Check</div>
+                          <div class="kanban-card-foot">
+                            <span class="pill pill-teal">#本周</span>
+                            <span>Agent</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="kanban-col">
+                        <div class="kanban-col-head"><span>进行中</span><span>1</span></div>
+                        <div class="kanban-card">
+                          <div class="kanban-card-title">整理 AI 任务包 `.md` Frontmatter 校验说明</div>
+                          <div class="kanban-card-foot">
+                            <span class="pill pill-accent">#设计</span>
+                            <span>本地</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="kanban-col">
+                        <div class="kanban-col-head"><span>等待中</span><span>0</span></div>
+                        <div class="inbox-item-meta" style="padding:12px 4px;text-align:center">暂无阻塞项</div>
+                      </div>
+                      <div class="kanban-col">
+                        <div class="kanban-col-head"><span>已完成</span><span>1</span></div>
+                        <div class="kanban-card" style="opacity:0.78">
+                          <div class="kanban-card-title">验证 FTS5 trigram 中文 2～3 字检索</div>
+                          <div class="kanban-card-foot">
+                            <span class="pill pill-ok">已完成</span>
+                            <span>mirro-core</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- Daily Journal View -->
+                  <section class="studio-view" data-view-panel="journal" hidden>
+                    <div class="view-head">
+                      <h3 class="view-title">每日复盘 <span class="pill pill-accent">2026-12-23 · v3</span></h3>
+                      <div class="seg" aria-hidden="true">
+                        <span class="on">结构化条目</span>
+                        <span>Markdown 原文</span>
+                      </div>
+                    </div>
+                    <div class="journal-card">
+                      <div class="journal-meta-row">
+                        <div style="display:flex;gap:6px;flex-wrap:wrap">
+                          <span class="pill pill-ok">物理隔离于 cards/*.md</span>
+                          <span class="pill pill-muted">来源：macOS Studio</span>
+                        </div>
+                        <span class="pill pill-warn">有新内容 · 可更新复盘</span>
+                      </div>
+                      <div class="journal-section">
+                        <h4>关键进展</h4>
+                        <ul>
+                          <li>完成能力中心收口：唯一入口「⚡ AI 任务」与「🔌 数据源」。</li>
+                          <li>上线可扩展多活动灵动岛 DynamicIslandHost，并发活动支持 +N 卫星胶囊。</li>
+                          <li>6 个官方 Agent 会话子插件支持独立安装与父容器自动联动。</li>
+                        </ul>
+                      </div>
+                      <div class="journal-section">
+                        <h4>明日跟进</h4>
+                        <ul>
+                          <li>确认 GitHub Pages 线上介绍页部署与预览效果。</li>
+                          <li>验证外部 Agent 通过 <code class="inline-code">mirro daily get</code> 读取今日复盘。</li>
+                        </ul>
+                      </div>
+                      <div class="journal-foot">
+                        <span>~/mirro-memory/journals/2026-12-23.md</span>
+                        <span>mirro daily get 2026-12-23 --json</span>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- Knowledge Base View -->
+                  <section class="studio-view" data-view-panel="knowledge" hidden>
+                    <div class="view-head">
+                      <h3 class="view-title">知识库 <span class="pill pill-ok">生效中</span></h3>
+                      <input
+                        id="kb-search"
+                        class="kb-search"
+                        type="search"
+                        placeholder="过滤知识卡片（如 DSH、媒体）..."
+                        aria-label="过滤演示知识卡片"
+                      />
+                    </div>
+                    <div class="kb-grid" id="kb-grid">
+                      <article class="kb-card" data-kb-text="媒体外链指针 sha-256 规范 钉钉">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                          <span class="pill pill-purple">规范</span>
+                          <span class="inbox-item-meta">引用 8</span>
+                        </div>
+                        <div class="kb-card-title">媒体外链指针约定</div>
+                        <div class="kb-card-body">图片与视频仅保留 SHA-256 哈希指针，原始字节流按需去重存储，保持 Git 历史轻量。</div>
+                        <div class="kb-card-foot"><span>cards/media-pointer-spec.md</span><span>git · a81c4f</span></div>
+                      </article>
+                      <article class="kb-card" data-kb-text="dsh 隔离 凭据 环境变量 架构">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                          <span class="pill pill-accent">架构</span>
+                          <span class="inbox-item-meta">引用 5</span>
+                        </div>
+                        <div class="kb-card-title">DSH_HOME 绝对隔离约定</div>
+                        <div class="kb-card-body">固定于 ~/.mirro/dsh，插件密钥以 MIRRO_SRC_* 命名空间存放，绝不写入 memory.db。</div>
+                        <div class="kb-card-foot"><span>cards/dsh-isolation.md</span><span>git · 3d29b0</span></div>
+                      </article>
+                      <article class="kb-card" data-kb-text="微信 wechat helper stdin 密钥 权限">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                          <span class="pill pill-teal">安全</span>
+                          <span class="inbox-item-meta">引用 3</span>
+                        </div>
+                        <div class="kb-card-title">微信连接器进程隔离</div>
+                        <div class="kb-card-body">独立 mirro-wechat-helper 进程，key_hex 经 stdin JSON 传入，未授权时不提前触发系统弹窗。</div>
+                        <div class="kb-card-foot"><span>cards/wechat-helper.md</span><span>git · 7c04e2</span></div>
+                      </article>
+                      <article class="kb-card" data-kb-text="cli mirro-memory 零mcp agent 技能">
+                        <div style="display:flex;justify-content:space-between;align-items:center">
+                          <span class="pill pill-warn">协作</span>
+                          <span class="inbox-item-meta">引用 6</span>
+                        </div>
+                        <div class="kb-card-title">外部 Agent 读取协议</div>
+                        <div class="kb-card-body">所有外部 Agent 仅经 mirro CLI 与 --json 读写记忆库，禁止直接修改 cards/*.md。</div>
+                        <div class="kb-card-foot"><span>cards/agent-cli-contract.md</span><span>git · 91fe12</span></div>
+                      </article>
+                    </div>
+                  </section>
+                </div>
+
+                <div id="demo-toast" class="demo-toast" hidden role="status" aria-live="polite">
+                  <span id="demo-toast-text"></span>
+                  <button id="demo-reset-btn" type="button">重置演示</button>
+                </div>
+              </div>
+            </div>
+            <p class="mockup-caption">
+              可交互预览：切换左侧「收件箱 / 行动清单 / 每日复盘 / 知识库」，点击顶部灵动岛查看执行步骤与实际 Prompt，或在收件箱中体验裁决。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-Step Core Loop -->
+      <section class="section section-alt" id="loop">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Core Loop</span>
+            <h2>从碎片消息到可复用记忆的四步闭环</h2>
+            <p>Mirro 不是又一个聊天客户端，也不是让你手动整理笔记的空文档。它把信息采集、降噪裁决、知识沉淀和外部 Agent 调用串成一条本地闭环。</p>
+          </div>
+          <div class="loop-grid">
+            <article class="loop-card">
+              <span class="loop-step">01</span>
+              <h3>多源无感汇聚</h3>
+              <p>通过可插拔数据源采集钉钉、微信 4.x 与本机 AI 编码会话，原始事件 Append-Only 写入本地单库 <code class="inline-code">~/mirro-memory</code>。</p>
+            </article>
+            <article class="loop-card">
+              <span class="loop-step">02</span>
+              <h3>后台静默降噪</h3>
+              <p>隔离 DSH 引擎按你的 4 层提示词后台运行：L0 静默消化噪音，L1 去重合并线索，L2 提炼待办、知识整理与待拍板选项。</p>
+            </article>
+            <article class="loop-card">
+              <span class="loop-step">03</span>
+              <h3>极简拍板与演进</h3>
+              <p>真正需要判断的事集中在「收件箱」，附原始证据摘录与 Diff 预览。批准后落盘扁平 <code class="inline-code">cards/*.md</code> 并自动 <code class="inline-code">git commit</code>。</p>
+            </article>
+            <article class="loop-card">
+              <span class="loop-step">04</span>
+              <h3>开放给所有 Agent</h3>
+              <p>零 MCP 依赖，只需单二进制 <code class="inline-code">mirro</code> CLI 与 <code class="inline-code">mirro-memory</code> Skill，就能让任意本地编码 Agent 读取你的个人背景。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento Features -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Capabilities</span>
+            <h2>为长期可靠使用而设计的六项核心能力</h2>
+            <p>把注意力还给真正重要的工作，把记忆、索引、调度与审计交给 Mirro。</p>
+          </div>
+          <div class="bento-grid">
+            <article class="bento-card">
+              <div class="bento-icon" aria-hidden="true">📥</div>
+              <h3>收件箱裁决 &amp; 静默审计</h3>
+              <p>主从分栏集中处理 <code class="inline-code">decision / curation / self_evolve</code> 三类提案；入库前预选知识类型、预览 Diff、勾选偏好规则。被静默过滤的噪音留在独立「静默审计」，支持一键捞回与 5 秒撤销 Toast。</p>
+              <div class="bento-tags">
+                <span class="pill pill-purple">Diff 预览</span>
+                <span class="pill pill-warn">偏好自进化</span>
+                <span class="pill pill-muted">5s 撤销</span>
+              </div>
+            </article>
+
+            <article class="bento-card">
+              <div class="bento-icon" aria-hidden="true">🫧</div>
+              <h3>可扩展多活动灵动岛</h3>
+              <p>无右侧黑色终端，顶部 <code class="inline-code">41px</code> 栏居中悬浮 <code class="inline-code">DynamicIslandHost</code>，空闲不渲染、并发显示 <code class="inline-code">+N</code> 卫星胶囊。零挤占主画布、零路由劫持，可展开查看执行步骤与本次实际推送的 Prompt。</p>
+              <div class="bento-tags">
+                <span class="pill pill-accent">6 类渲染器</span>
+                <span class="pill pill-muted">Prompt 快照</span>
+              </div>
+            </article>
+
+            <article class="bento-card">
+              <div class="bento-icon" aria-hidden="true">🔌</div>
+              <h3>零内置插件化数据源</h3>
+              <p>DSH Phase 2 将全部数据源从核心剥离，默认零内置。提供双模 <code class="inline-code">PluginUiHost</code>（沙盒 iframe / 声明式 schema）、独立进程 <code class="inline-code">mirro-wechat-helper</code>、以及 6 个按需安装的官方 Agent 会话子插件。</p>
+              <div class="bento-tags">
+                <span class="pill pill-ok">@mirro/sdk</span>
+                <span class="pill pill-teal">自动退避健康度</span>
+              </div>
+            </article>
+
+            <article class="bento-card">
+              <div class="bento-icon" aria-hidden="true">⚡</div>
+              <h3>AI 任务中心 &amp; .md 任务包</h3>
+              <p>统一收口至单一隔离 DSH 引擎，左侧管理任务列表，内置 4 层提示词实时预览与回滚、自动执行调度、运行记录、任务市场（5 个内置模板）以及免代码新建 <code class="inline-code">.md</code> 任务包，默认锁定零 Bash 红线。</p>
+              <div class="bento-tags">
+                <span class="pill pill-purple">4 层提示词</span>
+                <span class="pill pill-muted">零 Bash 锁</span>
+              </div>
+            </article>
+
+            <article class="bento-card">
+              <div class="bento-icon" aria-hidden="true">📓</div>
+              <h3>每日复盘物理隔离</h3>
+              <p>复盘文件独立落盘于 <code class="inline-code">journals/YYYY-MM-DD.md</code>，绝不污染长期知识库。配备弹出式月历选择器、版本号回看（<code class="inline-code">vN</code>）与「有新内容」提示，零业务系统耦合，支持外部 Agent 直接读取。</p>
+              <div class="bento-tags">
+                <span class="pill pill-accent">月历版本回看</span>
+                <span class="pill pill-muted">独立目录</span>
+              </div>
+            </article>
+
+            <article class="bento-card">
+              <div class="bento-icon" aria-hidden="true">🔐</div>
+              <h3>本地优先与隐私安全</h3>
+              <p>核心数据存储在本地 SQLite（WAL + FTS5 <code class="inline-code">trigram</code> 中文检索），媒体仅保存 SHA-256 指针去重；插件凭据隔离存放于 DSH 凭据空间，绝不写入 <code class="inline-code">memory.db</code> 或 CLI argv；可选开启 Google Drive E2EE 事件云同步。</p>
+              <div class="bento-tags">
+                <span class="pill pill-ok">SQLite FTS5</span>
+                <span class="pill pill-teal">Drive E2EE</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Agent Ecosystem & CLI Explorer -->
+      <section class="section section-alt" id="agents">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Open to Local Agents</span>
+            <h2>零 MCP 依赖，开放给本机所有 AI Agent</h2>
+            <p>Mirro 桌面端启动时自动同步 <code class="inline-code">~/.local/bin/mirro</code> 单二进制 CLI。任意支持命令行或 Skill 的 Agent 都能以结构化 <code class="inline-code">--json</code> 消费你的记忆库。</p>
+          </div>
+
+          <div class="agent-chips" aria-label="支持的本地 AI 编码 Agent">
+            <span class="agent-chip">Claude Code</span>
+            <span class="agent-chip">Antigravity</span>
+            <span class="agent-chip">Codex</span>
+            <span class="agent-chip">Gemini CLI</span>
+            <span class="agent-chip">Cursor</span>
+            <span class="agent-chip">OpenCode</span>
+          </div>
+
+          <div class="cli-box">
+            <div class="cli-bar">
+              <div class="cli-tabs" role="tablist" aria-label="CLI 命令示例">
+                <button class="cli-tab active" type="button" data-cli-tab="knowledge">知识库与偏好</button>
+                <button class="cli-tab" type="button" data-cli-tab="search">中文全文检索</button>
+                <button class="cli-tab" type="button" data-cli-tab="todo">待办与静默审计</button>
+                <button class="cli-tab" type="button" data-cli-tab="source">数据源与复盘</button>
+              </div>
+              <button id="cli-copy-btn" class="copy-btn" type="button">复制命令</button>
+            </div>
+            <div class="cli-panes">
+              <div class="cli-pane">
+                <div class="cli-pane-label">Shell · mirro CLI</div>
+                <pre id="cli-cmd-out" class="cli-pre"></pre>
+              </div>
+              <div class="cli-pane">
+                <div class="cli-pane-label">Output · --json</div>
+                <pre id="cli-json-out" class="cli-pre"></pre>
+              </div>
+            </div>
+          </div>
+          <p class="cli-note">
+            配套技能说明：<code class="inline-code">skills/mirro-memory/SKILL.md</code>（严格禁止外部 Agent 直接改写 <code class="inline-code">cards/*.md</code>，一切变更走审批闭环）。
+          </p>
+        </div>
+      </section>
+
+      <!-- Architecture -->
+      <section class="section" id="architecture">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Architecture</span>
+            <h2>DSH Phase 2：清晰分层的零内置插件架构</h2>
+            <p>GUI 桌面壳层、隔离插件宿主、微信只读 Helper 与 Rust 存储核心各司其职，通过清晰契约解耦。</p>
+          </div>
+
+          <div class="arch-diagram" aria-label="Mirro 分层架构图">
+            <div class="arch-layer">
+              <div class="arch-layer-title">
+                Mirro Studio 桌面端
+                <small>Tauri v2 · React 18 · TypeScript</small>
+              </div>
+              <div class="arch-pills">
+                <span class="arch-pill">无顶栏两栏布局</span>
+                <span class="arch-pill">DynamicIslandHost</span>
+                <span class="arch-pill">PluginUiHost (iframe | schema)</span>
+                <span class="arch-pill">OS notify 零轮询刷新</span>
+              </div>
+            </div>
+
+            <div class="arch-arrow" aria-hidden="true">▼ Loopback HTTP / SSE (127.0.0.1)</div>
+
+            <div class="arch-layer">
+              <div class="arch-layer-title">
+                隔离 DSH Host
+                <small>DSH_HOME = ~/.mirro/dsh</small>
+              </div>
+              <div class="arch-pills">
+                <span class="arch-pill">@mirro/dsh-core</span>
+                <span class="arch-pill">SourceOrchestrator</span>
+                <span class="arch-pill">market-registry</span>
+                <span class="arch-pill">凭据命名空间隔离</span>
+              </div>
+            </div>
+
+            <div class="arch-arrow" aria-hidden="true">▼ 按需安装官方插件（默认零内置）</div>
+
+            <div class="arch-layer">
+              <div class="arch-layer-title">
+                官方数据源与二级子插件
+                <small>@mirro/sdk 插件契约</small>
+              </div>
+              <div class="arch-pills">
+                <span class="arch-pill">@mirro/source-dingtalk</span>
+                <span class="arch-pill">@mirro/source-wechat + helper</span>
+                <span class="arch-pill">@mirro/source-agent-session</span>
+                <span class="arch-pill">6 大 Agent 子插件</span>
+              </div>
+            </div>
+
+            <div class="arch-arrow" aria-hidden="true">▼ mirro serve (NDJSON RPC over stdin/stdout)</div>
+
+            <div class="arch-layer">
+              <div class="arch-layer-title">
+                Rust 核心引擎 &amp; 单文件 CLI
+                <small>crates/mirro-core · crates/mirro-cli</small>
+              </div>
+              <div class="arch-pills">
+                <span class="arch-pill">SQLite WAL + FTS5 trigram</span>
+                <span class="arch-pill">SHA-256 媒体指针</span>
+                <span class="arch-pill">cards/*.md + Git Commit</span>
+                <span class="arch-pill">journals/YYYY-MM-DD.md</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-grid">
+            <div class="stack-card">
+              <h3>Rust Core &amp; CLI</h3>
+              <p><code class="inline-code">rusqlite</code>（bundled）构建无外部依赖单文件 <code class="inline-code">mirro</code> / <code class="inline-code">mirro.exe</code>，支持中文 trigram 检索。</p>
+            </div>
+            <div class="stack-card">
+              <h3>Tauri v2 + React 18</h3>
+              <p>零重依赖前端（无 xterm / react-markdown），常驻连接复用 + OS <code class="inline-code">notify</code> 实时同步界面。</p>
+            </div>
+            <div class="stack-card">
+              <h3>Isolated DSH Host</h3>
+              <p>与系统其他会话目录物理隔离，支持插件市场检索、沙盒 UI 宿主与免代码 <code class="inline-code">.md</code> AI 任务包。</p>
+            </div>
+            <div class="stack-card">
+              <h3>WeChat Helper</h3>
+              <p>独立 crate <code class="inline-code">mirro-wechat-helper</code>，纯 Rust SQLCipher 4 只读解密分片库与图片，凭据走 stdin JSON。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quickstart -->
+      <section class="section section-alt" id="quickstart">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Quickstart</span>
+            <h2>几分钟内在本机构建与运行 Mirro</h2>
+            <p>支持 macOS 与 Windows。无需部署数据库或服务端，所有记忆都保存在你自己的电脑上。</p>
+          </div>
+
+          <div class="qs-box">
+            <div class="cli-bar">
+              <div class="cli-tabs" role="tablist" aria-label="快速开始方式">
+                <button class="cli-tab active" type="button" data-qs-tab="dev">源码运行</button>
+                <button class="cli-tab" type="button" data-qs-tab="pack">本地打包</button>
+                <button class="cli-tab" type="button" data-qs-tab="cli">CLI 初始化</button>
+              </div>
+              <button id="qs-copy-btn" class="copy-btn" type="button">复制脚本</button>
+            </div>
+            <div class="qs-body">
+              <pre id="qs-cmd-out" class="cli-pre"></pre>
+            </div>
+          </div>
+          <p class="qs-prereq">
+            前置依赖：<strong>Rust (rustup)</strong>、<strong>Git</strong>、<strong>Node.js 20+</strong>（Windows 另需 MSVC Build Tools 与 WebView2）。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="brand">
+          <img src="assets/logo.png" alt="Mirro Logo" width="22" height="22" />
+          <span>Mirro · v0.1.15</span>
+        </div>
+        <div class="footer-links">
+          <a href="#loop">核心闭环</a>
+          <a href="#features">核心能力</a>
+          <a href="#agents">Agent 生态</a>
+          <a href="#architecture">插件架构</a>
+          <a href="#quickstart">快速开始</a>
+          <a href="https://github.com/huixionghexiyi/mirro-site" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
