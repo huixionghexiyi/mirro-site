@@ -310,7 +310,7 @@
   // 8. Download & Install tabs
   var QS_DATA = {
     install:
-      "# 1. 下载并打开 Mirro_0.1.16_aarch64.dmg，将 Mirro.app 拖入「应用程序」\n\n" +
+      "# 1. 下载并打开 Mirro_0.1.33_aarch64.dmg，将 Mirro.app 拖入「应用程序」\n\n" +
       "# 2. 首次打开如提示「无法验证开发者」或「已损坏」，在终端执行一次：\n" +
       'xattr -cr "/Applications/Mirro.app"\n\n' +
       "# 3. 启动 Mirro（自动将 mirro CLI 同步至 ~/.local/bin/mirro）\n" +
